@@ -1,0 +1,106 @@
+{
+  "scopeName": "source.bird-slr",
+  "name": "Bird SLR",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#function-declarations" },
+    { "include": "#class-declarations" },
+    { "include": "#imports" },
+    { "include": "#declaration-types" },
+    { "include": "#constants" },
+    { "include": "#keywords" },
+    { "include": "#builtins" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.bird-slr",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.bird-slr",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.bird-slr",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.bird-slr",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.bird-slr",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "function-declarations": {
+      "name": "meta.function.bird-slr",
+      "match": "\\b(defb)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.function.bird-slr" },
+        "2": { "name": "entity.name.function.bird-slr" }
+      }
+    },
+    "class-declarations": {
+      "name": "meta.class.bird-slr",
+      "match": "\\b(class)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "storage.type.class.bird-slr" },
+        "2": { "name": "entity.name.class.bird-slr" }
+      }
+    },
+    "imports": {
+      "name": "meta.import.bird-slr",
+      "match": "\\b(import)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.control.import.bird-slr" },
+        "2": { "name": "entity.name.namespace.bird-slr" }
+      }
+    },
+    "declaration-types": {
+      "name": "storage.type.bird-slr",
+      "match": "\\b(?:s|n|f|nx|tf|list|snx|let|set)\\b(?=\\s+[A-Za-z_])"
+    },
+    "constants": {
+      "name": "constant.language.bird-slr",
+      "match": "\\b(?:True|False|None)\\b"
+    },
+    "keywords": {
+      "name": "keyword.control.bird-slr",
+      "match": "\\b(?:if|elif|else|while|for|in|repeat|break|continue|returnc|returnA|return|end|frame|and|or|not|pass)\\b"
+    },
+    "builtins": {
+      "name": "support.function.bird-slr",
+      "match": "\\b(?:print|input)\\b(?=\\s*(?:\\(|$))"
+    },
+    "numbers": {
+      "name": "constant.numeric.bird-slr",
+      "match": "\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.bird-slr",
+      "match": "\\*\\*|//|==|!=|<=|>=|[=+*/%<>!-]"
+    },
+    "punctuation": {
+      "name": "punctuation.bird-slr",
+      "match": "[{}\\[\\](),:.]"
+    }
+  }
+}

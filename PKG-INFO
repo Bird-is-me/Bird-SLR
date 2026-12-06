@@ -1,0 +1,129 @@
+Metadata-Version: 2.4
+Name: bird-slr
+Version: 1.1.0
+Summary: A small Python scripting toolkit for input, loops, files, web requests, and system operations
+Author: Bird SLR Team
+License-Expression: MIT
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: requests>=2.31
+Requires-Dist: beautifulsoup4>=4.12
+Dynamic: license-file
+
+# Bird SLR
+
+Bird SLR is a small, Python-based interpreter for the `.bird` scripting language. The project includes a lexer, parser, semantic analysis, type checking, an interpreter, built-in modules, a command-line interface, and an interactive REPL. It also retains a legacy Python toolkit API.
+
+## Features
+
+- Run `.bird` and `.slr` source files or use the interactive REPL.
+- Use variables, collections, functions, conditionals, loops, and classes.
+- Import built-in modules for file, operating-system, game, timeline, internet, remote, and type-related functionality.
+- Call the legacy toolkit from Python with `from slr import slr`.
+
+## Requirements
+
+- Python 3.9 or newer
+- `requests` and `beautifulsoup4` (installed automatically with the package)
+
+## Installation
+
+From the project directory, install Bird SLR with pip:
+
+```bash
+python -m pip install .
+```
+
+For development, use an editable install:
+
+```bash
+python -m pip install -e .
+```
+
+## Quick Start
+
+Run the included example directly from the project directory:
+
+```bash
+python bird_slr.py examples/hello.bird
+python -m main examples/hello.bird
+```
+
+After installing the package, the `bird-slr` command is available:
+
+```bash
+bird-slr examples/hello.bird
+bird-slr --repl
+bird-slr --debug examples/variables.bird
+bird-slr --version
+```
+
+The REPL accepts one statement block at a time. Enter `exit` or `quit` to leave it.
+
+## Language Example
+
+```bird
+s name = "Bird"
+n age = 15
+list fruits = ["Apple", "Banana"]
+fruits.add("Orange")
+
+if age.n < 18:
+    print("Hello " + name.s)
+
+repeat 3:
+    print("Hello")
+
+defb greeting:
+    returnc "Welcome to Bird SLR"
+
+print(greeting())
+```
+
+Variables use declarations such as `s` for strings, `n` for integers, `f` and `nx` for numeric values, and `tf` for booleans. Use `set name = value` to reassign a variable. Functions use `defb` and `returnc`.
+
+## Built-in Modules
+
+```bird
+import timeline
+
+print(timeline.now())
+```
+
+Available modules include `file`, `os`, `birdgame`, `timeline`, `internet`, `remote`, and `typecx`. Their operations can access local files, the operating system, or network resources; review a module's behavior before using it.
+
+## Python API
+
+Run a source file from Python:
+
+```python
+from bird_slr import run_file
+
+run_file("examples/hello.bird")
+```
+
+The compatibility `slr` class is also available as a top-level module:
+
+```python
+from slr import slr
+
+system = slr("")
+print(system.pwd())
+```
+
+The legacy toolkit includes methods that execute shell commands and perform filesystem or network operations. Use it only with trusted code and inputs.
+
+## Tests
+
+Run the test suite from the project directory:
+
+```bash
+python -m unittest discover -s legacy/test -v
+```
+
+Contributions should include focused tests for behavior changes. Run the full test command before opening a pull request and describe any known limitations.
+
+## License
+
+Bird SLR is distributed under the MIT License. See [LICENSE](LICENSE) for details.

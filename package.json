@@ -1,0 +1,49 @@
+{
+  "name": "bird-slr-language",
+  "displayName": "Bird SLR Language",
+  "description": "Syntax highlighting and editor support for Bird SLR source files.",
+  "version": "0.1.0",
+  "publisher": "birdslr",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "bird-slr",
+    "bird",
+    "language",
+    "syntax-highlighting"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "bird-slr",
+        "aliases": [
+          "Bird SLR",
+          "bird"
+        ],
+        "extensions": [
+          ".bird",
+          ".slr"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bird-slr",
+        "scopeName": "source.bird-slr",
+        "path": "./syntaxes/bird-slr.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "bird-slr",
+        "path": "./snippets/bird-slr.json"
+      }
+    ]
+  }
+}

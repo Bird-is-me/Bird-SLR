@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bird-slr"
+version = "1.1.0"
+description = "A small Python scripting toolkit for input, loops, files, web requests, and system operations"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+  { name = "Bird SLR Team" }
+]
+dependencies = [
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+]
+
+[project.scripts]
+bird-slr = "bird_slr:main"
+
+[tool.setuptools]
+py-modules = ["bird_slr", "bird_language", "slr", "legacy_bird_slr", "lexer", "tokenizer", "parser", "ast_nodes", "semantic", "type_checker", "interpreter", "runtime", "errors"]
+
+[tool.setuptools.packages.find]
+include = ["modules*", "legacy", "main"]
+namespaces = false

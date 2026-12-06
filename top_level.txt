@@ -1,0 +1,16 @@
+ast_nodes
+bird_language
+bird_slr
+errors
+interpreter
+legacy
+legacy_bird_slr
+lexer
+main
+modules
+parser
+runtime
+semantic
+slr
+tokenizer
+type_checker
